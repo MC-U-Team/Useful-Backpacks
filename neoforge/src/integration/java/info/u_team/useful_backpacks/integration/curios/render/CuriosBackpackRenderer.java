@@ -26,16 +26,21 @@ public class CuriosBackpackRenderer implements ICurioRenderer {
 			return;
 		}
 		
-		ICurioRenderer.translateIfSneaking(poseStack, livingEntity);
-		ICurioRenderer.rotateIfSneaking(poseStack, livingEntity);
-		
-		poseStack.mulPose(Axis.XP.rotation(Mth.PI));
-		
-		poseStack.translate(0, -0.3, -0.14);
-		
-		poseStack.scale(0.6F, 0.6F, 0.6F);
-		
-		Minecraft.getInstance().getItemRenderer().renderStatic(stack, ItemDisplayContext.FIXED, 0xF000F0, OverlayTexture.NO_OVERLAY, poseStack, bufferSource, livingEntity.level(), 0);
+		poseStack.pushPose();
+		try {
+			ICurioRenderer.translateIfSneaking(poseStack, livingEntity);
+			ICurioRenderer.rotateIfSneaking(poseStack, livingEntity);
+			
+			poseStack.mulPose(Axis.XP.rotation(Mth.PI));
+			
+			poseStack.translate(0, -0.3, -0.14);
+			
+			poseStack.scale(0.6F, 0.6F, 0.6F);
+			
+			Minecraft.getInstance().getItemRenderer().renderStatic(stack, ItemDisplayContext.FIXED, 0xF000F0, OverlayTexture.NO_OVERLAY, poseStack, bufferSource, livingEntity.level(), 0);
+		} finally {
+			poseStack.popPose();
+		}
 	}
 	
 }
